@@ -13,7 +13,7 @@
    PICTURE the smiling jar on the lavender budget card; the pace chart on Save
    COLOUR AND TYPE Kumba tokens: lavender ground, pastel category fields, ink, sun for actions. Plus Jakarta Sans 800/600
    LAYOUT one phone column (max 480px), floating pill tab bar with a centre Add */
-:root{color-scheme:light dark;--bg:light-dark(#F2EFFC,#14121C);--card:light-dark(#FFFFFF,#221F2D);--ink:light-dark(#16141F,#F2EFFC);--mut:light-dark(#5C5870,#ADA8C2);--line:light-dark(#EEEBF7,#34304A);--navb:light-dark(transparent,#3A3550);--sel:light-dark(#16141F,#F2EFFC);--selt:light-dark(#FFFFFF,#16141F)}
+:root{color-scheme:light dark;--bg:light-dark(#F2EFFC,#14121C);--card:light-dark(#FFFFFF,#221F2D);--ink:light-dark(#16141F,#F2EFFC);--mut:light-dark(#5C5870,#ADA8C2);--line:light-dark(#EEEBF7,#34304A);--navb:light-dark(transparent,#3A3550);--sel:light-dark(#16141F,#F2EFFC);--selt:light-dark(#FFFFFF,#16141F);--win:light-dark(#FFFFFF,#221F2D);--field:light-dark(#FFFFFF,#14121C);--fieldb:light-dark(#BDB6D6,#4E4866)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -138,7 +138,10 @@ nav a,nav button{width:56px;height:56px;border-radius:999px;display:grid;place-i
 nav svg{stroke:#D9D5E8}
 nav a[aria-current=page]{background:#FFFFFF}nav a[aria-current=page] svg{stroke:#16141F}
 nav .add{background:#FFC56E}nav .add svg{stroke:#16141F}
-dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;border-radius:30px 30px 0 0;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;border-radius:30px 30px 0 0;background:var(--win);color:var(--ink)}
+dialog .ib,dialog .card{background:var(--bg)}
+dialog .chip{border-color:var(--fieldb);background:var(--field)}
+#login,#setup{background:var(--win)}
 dialog::backdrop{background:rgba(22,20,31,.5)}
 dialog[open]{animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
@@ -149,8 +152,9 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 legend,label.f{font-size:14px;font-weight:700;padding:0}
 legend{margin-bottom:8px}
 label.f{display:flex;flex-direction:column;gap:6px}
-.in{min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px;width:100%}
-.in:focus{border-color:#9C86F5;outline:none}
+.in{min-height:50px;border-radius:16px;border:2px solid var(--fieldb);background:var(--field);padding:10px 14px;font-size:16px;width:100%}
+.in:focus{border-color:#7B68E8;box-shadow:0 0 0 3px rgba(123,104,232,.25);outline:none}
+.in::placeholder{color:var(--mut);opacity:.8}
 .amtin{font-size:38px;font-weight:800;letter-spacing:-.03em;min-height:70px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .lim{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;font-weight:700;font-size:15px}
