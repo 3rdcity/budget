@@ -1,0 +1,10 @@
+# Kumba is a single static page in app/. No build step.
+[build]
+  publish = "app"
+  command = ""
+
+# Any unknown path falls back to the app (views use #hash routes).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
