@@ -1,7 +1,7 @@
 // Smoke test: opens the app at iPhone size (preview mode, sample data),
 // screenshots every screen in light and dark, adds an expense, and fails
 // on script errors or a page wider than the phone.
-// Run: node tests/screens.js   (needs Playwright with Chromium)
+// Run: node tests/screens.cjs   (needs Playwright with Chromium)
 const path = require('path');
 const fs = require('fs');
 const { chromium, devices } = require('playwright');

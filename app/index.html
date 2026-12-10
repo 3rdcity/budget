@@ -220,7 +220,7 @@ function sample(){
 }
 
 /* ---------- state ---------- */
-const S={mode:'loading',house:null,exp:[],goals:[],view:'home',month:CUR,filter:'all',ro:false,note:''};
+const S={mode:'loading',host:'file',house:null,exp:[],goals:[],view:'home',month:CUR,filter:'all',ro:false,note:'',loginMsg:''};
 let db=null;
 const cleanHouse=h=>({name:String(h.name||'Our house'),cur:String(h.cur||'$').slice(0,4),budget:num(h.budget),sample:!!h.sample,
   members:(Array.isArray(h.members)?h.members:[]).filter(m=>m&&m.id).map(m=>({id:String(m.id),name:String(m.name||'Someone'),color:col(m.color)})),
@@ -398,6 +398,10 @@ function vEmpty(){
   <button class="btn ghost" data-act="try">Or try a sample month first</button>`;
 }
 
+function vLogin(){
+  return head('Welcome home','Kumba')+`<section class="hero"><span class="pill">House budget</span><p class="hp" style="font-size:16px">Enter the house passcode to see your budget.</p>${JAR}<div style="height:40px"></div></section>
+  <form class="card g" id="login"><label class="f">House passcode<input class="in" name="passcode" type="password" autocomplete="current-password" required></label>${S.loginMsg?`<p class="up" role="alert">${esc(S.loginMsg)}</p>`:''}<button class="btn">Open the house</button><p class="help">Ask whoever set up Kumba for the passcode. This phone stays signed in for 60 days.</p></form>`;
+}
 function render(){
   const app=$('#app');
   document.querySelectorAll('nav [data-v]').forEach(a=>{if(a.dataset.v===S.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -405,9 +409,11 @@ function render(){
   let h='';
   if(S.note)h+=`<div class="banner">${esc(S.note)}</div>`;
   if(S.mode==='loading'){app.innerHTML=h+head('Opening your house…','Kumba')+'<div class="sk"></div>';return}
+  if(S.mode==='login'){app.innerHTML=vLogin();setTimeout(()=>{const i=$('#login [name=passcode]');i&&i.focus()},50);return}
+  if(S.mode==='setup-needed'){app.innerHTML=head('Almost there','Kumba')+'<div class="card g"><p>The house passcode hasn’t been set yet. In Netlify, open Site configuration → Environment variables, add <b>HOUSE_PASSCODE</b>, then redeploy.</p></div>';return}
   if(S.mode==='error'&&!S.house){app.innerHTML=h+head('Can’t open your house','Kumba')+'<div class="card"><p>Your data couldn’t be reached. Check your connection, then open this page again.</p></div>';return}
   if(!S.house){app.innerHTML=h+vEmpty();return}
-  if(S.mode==='preview')h+=`<div class="banner">Preview with a sample household. Sign in to Claude to keep your own budget; changes here vanish when you leave.</div>`;
+  if(S.mode==='preview')h+=`<div class="banner">Preview with a sample household. Changes here vanish when you leave.</div>`;
   app.innerHTML=h+({home:vHome,spending:vSpending,save:vSave,goals:vGoals,bills:vBills}[S.view]||vHome)();
   const pc=$('#pace');ro.disconnect();if(pc)ro.observe(pc);
 }
@@ -443,6 +449,8 @@ async function put(path,obj){
   Q[path]=(Q[path]||Promise.resolve()).catch(()=>{}).then(()=>obj?db.doc(path).set(obj):db.doc(path).delete());
   try{await Q[path];return true}catch(e){
     if(e&&e.code==='invalid_argument'){S.ro=true;toast('You can look, but this house is view-only for you.')}
+    else if(e&&e.code==='bad_request')toast(e.message||'That didn’t look right.');
+    else if(e&&e.code==='unauthenticated')toast('Please sign in again.');
     else if(e&&e.code==='quota_exceeded')toast('Storage is full. Delete some old expenses and try again.');
     else toast('Couldn’t save that. Check your connection and try again.');
     return false}
@@ -514,19 +522,21 @@ function houseSheet(){
   <label class="f">Monthly budget<input class="in" name="budget" inputmode="decimal" value="${esc(H.budget)}"></label>
   <fieldset><legend>Category limits</legend>${H.cats.map(c=>`<label class="lim"><span><i class="sw" style="background:${c.color}"></i> ${esc(c.name)}</span><input class="in" name="lim_${esc(c.id)}" inputmode="decimal" value="${esc(c.limit)}"></label>`).join('')}<p class="help" id="limsum"></p></fieldset>
   <fieldset><legend>People</legend>${H.members.map(m=>`<input class="in" name="mem_${esc(m.id)}" maxlength="24" value="${esc(m.name)}" aria-label="Name">`).join('')}<input class="in" name="newmem" maxlength="24" placeholder="Add someone" aria-label="Add someone"></fieldset>
-  <div class="card g"><b>Invite someone</b><p class="help">Share this page and give them Contributor access, so they can add expenses too.</p><claude-share></claude-share></div>
+  ${S.host==='claude'?'<div class="card g"><b>Invite someone</b><p class="help">Share this page and give them Contributor access, so they can add expenses too.</p><claude-share></claude-share></div>':S.host==='netlify'?`<div class="card g"><b>Invite someone</b><p class="help">Send them this site’s address and the house passcode. Anyone with both can see and add expenses.</p><p><b>${esc(location.host)}</b></p><button type="button" class="btn ghost sm" data-signout>Sign out on this phone</button></div>`:''}
   <button class="btn">Save settings</button>
   ${H.sample?'<button type="button" class="btn ghost" data-clear>Clear the sample and start my own</button>':''}`,
   async(fd,f)=>{const budget=num(fd.get('budget'));if(!budget)return bad(f,'budget','Set a monthly budget.');
     const members=H.members.map(m=>({...m,name:String(fd.get('mem_'+m.id)||'').trim()||m.name}));const nm=String(fd.get('newmem')||'').trim();if(nm)members.push({id:uid(),name:nm,color:TONES[members.length%TONES.length]});
     return put('house/main',houseDoc({...H,name:String(fd.get('name')||'').trim()||H.name,cur:String(fd.get('cur')||'$').trim().slice(0,4)||'$',budget,members,cats:H.cats.map(c=>({...c,limit:num(fd.get('lim_'+c.id))}))}))},
   f=>{const upd=()=>{const t=H.cats.reduce((a,c)=>a+num(f['lim_'+c.id].value),0),b=num(f.budget.value);f.querySelector('#limsum').textContent=`Limits add up to ${H.cur}${t.toLocaleString('en-US')}${b&&t!==b?`, budget is ${H.cur}${b.toLocaleString('en-US')}`:''}.`};f.addEventListener('input',upd);upd();
-    const c=f.querySelector('[data-clear]');if(c)c.onclick=async()=>{c.disabled=true;c.textContent='Clearing…';for(const e of S.exp.slice())await put('expenses/'+e.id,null);for(const g of S.goals.slice())await put('goals/'+g.id,null);await put('house/main',null);dlg.close();location.hash='home'}});
+    const so=f.querySelector('[data-signout]');if(so)so.onclick=()=>db&&db.signOut&&db.signOut();
+    const c=f.querySelector('[data-clear]');if(c)c.onclick=async()=>{c.disabled=true;c.textContent='Clearing…';if(db&&db.resetAll){try{await db.resetAll()}catch(e){toast(e.message||'Couldn’t clear it. Try again.');c.disabled=false;return}dlg.close();location.hash='home';return}for(const e of S.exp.slice())await put('expenses/'+e.id,null);for(const g of S.goals.slice())await put('goals/'+g.id,null);await put('house/main',null);dlg.close();location.hash='home'}});
 }
 function alertSheet(){const a=alerts();sheet('Heads up',a.length?`<div class="card">${a.map(x=>`<div class="row"><span class="t"><b>${x.t}</b><span>${x.s}</span></span></div>`).join('')}</div>`:'<p class="empty">Nothing due in the next week. All quiet.</p>',()=>true)}
 
 async function loadSample(){
   const s=sample();toast('Setting up the sample month…');
+  if(db&&db.importAll){try{await db.importAll({house:s.house,expenses:s.exp,goals:s.goals});toast('Sample month ready')}catch(e){toast(e.message||'Couldn’t load the sample. Try again.')}return}
   for(const e of s.exp){const{id,...d}=e;await put('expenses/'+id,d)}
   for(const g of s.goals){const{id,...d}=g;await put('goals/'+id,d)}
   await put('house/main',s.house);
@@ -554,6 +564,9 @@ document.addEventListener('click',async ev=>{
   else if(a==='try'){b.disabled=true;await loadSample()}
 });
 document.addEventListener('submit',async ev=>{
+  if(ev.target.id==='login'){ev.preventDefault();const f=ev.target,b=f.querySelector('button');b.disabled=true;b.textContent='Opening…';
+    try{await api('POST','/api/login',{passcode:String(new FormData(f).get('passcode')||'')});S.loginMsg='';S.mode='loading';render();const r=loginDone;loginDone=null;r&&r()}
+    catch(e){S.loginMsg=e.message||'That didn’t work. Try again.';render()}return}
   if(ev.target.id!=='setup')return;ev.preventDefault();
   const f=ev.target,fd=new FormData(f),name=String(fd.get('name')||'').trim(),budget=num(fd.get('budget'));
   if(!name)return bad(f,'name','Name your house first.');if(!budget)return bad(f,'budget','Set a monthly budget.');
@@ -566,13 +579,70 @@ function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hom
 addEventListener('hashchange',route);
 S.view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 
+/* ---------- Netlify backend (Functions + Blobs) ----------
+   Gives the same doc()/collection()/onSnapshot() shape the app uses with the
+   Claude artifact database, backed by /api and polling for other phones' changes. */
+async function api(method,url,body){
+  let r;
+  try{r=await fetch(url,{method,credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Kumba':'1'},body:body===undefined?undefined:JSON.stringify(body)})}
+  catch(e){throw{code:'unavailable',message:'Can’t reach the server. Check your connection.'}}
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw{status:r.status,message:j.error||'Something went wrong.',code:r.status===401?'unauthenticated':r.status===400||r.status===409?'bad_request':r.status===507||r.status===413?'quota_exceeded':r.status===404?'not_found':r.status===429?'rate_limited':'unavailable'};
+  return j;
+}
+let loginDone=null;
+function askLogin(msg){S.mode='login';S.loginMsg=msg||'';clearTimeout(timer);dlg.open&&dlg.close();render();return new Promise(r=>{loginDone=r})}
+async function netlifyDb(){
+  let s;try{s=await api('GET','/api/session')}catch(e){return null}
+  S.host='netlify';
+  if(!s.configured){clearTimeout(timer);S.mode='setup-needed';render();return'blocked'}
+  if(!s.signedIn)await askLogin();
+  return netlifyAdapter();
+}
+function netlifyAdapter(){
+  let data=null,rev='',busy=null;const subs=[];
+  const snap=(id,o)=>({id,exists:!!o,data:()=>o||undefined,metadata:{fromCache:false,hasPendingWrites:false}});
+  const send=s=>s.k==='house/main'?s.n(snap('main',data.house)):s.n({docs:(data[s.k]||[]).map(({id,...d})=>snap(id,d)),size:(data[s.k]||[]).length,empty:!(data[s.k]||[]).length,metadata:{fromCache:false,hasPendingWrites:false}});
+  async function doPull(){
+    try{
+      const j=await api('GET','/api/data'+(rev&&data?'?rev='+encodeURIComponent(rev):''));
+      if(S.note){S.note='';render()}
+      if(j.unchanged)return;
+      data={house:j.house,expenses:j.expenses||[],goals:j.goals||[]};rev=j.rev||'';
+      for(const s of subs)send(s);
+    }catch(e){
+      if(e.code==='unauthenticated'){askLogin('Please sign in again.').then(()=>pull());return}
+      if(!data)subs.forEach(s=>s.e&&s.e(e));
+      else{S.note='Can’t reach the server right now. Showing what was last loaded.';render()}
+    }
+  }
+  const pull=()=>busy||(busy=doPull().finally(()=>{busy=null}));
+  setInterval(()=>{if(document.visibilityState==='visible'&&S.mode!=='login')pull()},15000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.mode!=='login')pull()});
+  const url=p=>p==='house/main'?'/api/house':'/api/'+p.split('/').map(encodeURIComponent).join('/');
+  async function write(method,path,body){
+    try{await api(method,url(path),body)}
+    catch(e){if(e.code!=='unauthenticated')throw e;await askLogin('Please sign in again.');await api(method,url(path),body)}
+    rev='';pull();
+  }
+  const sub=(k,n,e)=>{const s={k,n,e};subs.push(s);if(data)setTimeout(()=>send(s));else pull();return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}};
+  return{
+    doc:p=>({set:o=>write('PUT',p,o),delete:()=>write('DELETE',p),onSnapshot:(n,e)=>sub(p,n,e)}),
+    collection:k=>({onSnapshot:(n,e)=>sub(k,n,e)}),
+    importAll:async o=>{await api('POST','/api/import',o);rev='';await pull()},
+    resetAll:async()=>{await api('POST','/api/reset',{confirm:'reset'});rev='';await pull()},
+    signOut:async()=>{try{await api('POST','/api/logout')}catch(e){}location.reload()}
+  };
+}
+
 /* ---------- connect ---------- */
 const startPreview=()=>{const s=sample();S.mode='preview';S.house=cleanHouse(s.house);S.exp=s.exp.map(e=>cleanExp(e.id,e));S.goals=s.goals.map(g=>cleanGoal(g.id,g));S.note='';render()};
 const timer=setTimeout(()=>{if(S.mode==='loading'){S.note='Still trying to reach your house data…';render()}},10000);
 render();
 (async()=>{
   let d=null;
-  try{d=window.claude&&typeof window.claude.use==='function'?await window.claude.use('db'):null}catch(e){d=null}
+  if(window.claude&&typeof window.claude.use==='function'){S.host='claude';try{d=await window.claude.use('db')}catch(e){d=null}}
+  else if(/^https?:$/.test(location.protocol)){d=await netlifyDb();if(d==='blocked')return}
   if(!d){clearTimeout(timer);startPreview();return}
   db=d;
   const fail=()=>{clearTimeout(timer);S.note=S.house?'Lost the live connection. What you see may be out of date.':'';if(S.mode==='loading')S.mode='error';render()};

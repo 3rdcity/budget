@@ -7,27 +7,45 @@ Live version (a Claude artifact): https://claude.ai/artifact/Rth4G5eaAcJW5pbStZy
 ## What's here
 
 ```
-app/index.html      the whole app: one HTML file, no build step
-design/*.dc.html    the original screen designs (Main, Spending, Goals, Mobile)
-docs/HANDOFF.md     the original build brief
-tests/screens.js    smoke test: screenshots every screen, checks for errors
+app/index.html              the whole app: one HTML file, no build step
+netlify/functions/api.mjs   the API (sign-in, read, write, import, reset)
+netlify/lib/core.mjs        storage, sessions, rate limiting
+netlify/lib/schema.mjs      validation for every stored field
+design/*.dc.html            the original screen designs (Main, Spending, Goals, Mobile)
+docs/HANDOFF.md             the original build brief
+tests/                      API tests, a two-phone end-to-end test, screenshots
 ```
 
 The design files load a `support.js` from the design tool that isn't in this repo. Open them for layout, copy and styles, not as working pages.
 
-## Running it
+## Where it runs
 
-Open `app/index.html` in a browser. Outside Claude there's no shared storage, so it starts in **preview mode** with a sample household (the Moyo house). Changes work but aren't saved.
+The same `app/index.html` works in three places and picks its storage itself:
 
-Inside the Claude artifact it uses the artifact's shared database. Anyone the page is shared with as a **Contributor** can add expenses.
+- **Netlify** (shared storage). The page talks to `/api`, which keeps the house in Netlify Blobs. Everyone signs in with one house passcode and phones stay signed in for 60 days. Other phones' changes show up within about 15 seconds, or straight away when the app comes back to the screen.
+- **Claude artifact.** Uses the artifact's own database. Anyone the page is shared with as a Contributor can add expenses.
+- **Opened as a file.** No storage, so it shows a preview with a sample household. Changes vanish when you leave.
 
-To test:
+## Setting up on Netlify
+
+1. Connect the repo in Netlify. `netlify.toml` already says what to publish and where the functions are. Leave the build command and publish directory empty in the Netlify UI.
+2. In Site configuration → Environment variables, add `HOUSE_PASSCODE` with a passcode for the house (a few words is easier to type on a phone than random characters).
+3. Redeploy. Open the site, enter the passcode, then set up your house or try the sample month.
+
+Changing `HOUSE_PASSCODE` signs every phone out. Optionally set `SESSION_SECRET` (16+ characters) to keep sessions independent of the passcode.
+
+Passcode guesses are limited to 8 per 15 minutes per IP. Anyone with the address and the passcode can see and change everything, so treat the passcode like a shared house key. Per-person logins would be the next step if that's not enough.
+
+## Tests
 
 ```bash
-node tests/screens.js
+npm install
+npm test               # API and validation
+npm run test:e2e       # two phones against the real API (needs Playwright)
+npm run test:screens   # every screen, light and dark, preview mode
 ```
 
-It needs Playwright with Chromium. Screenshots go to `tests/screens/` (git-ignored).
+Screenshots go to `tests/screens/` (git-ignored).
 
 ## Screens
 
@@ -50,7 +68,7 @@ All rules, no AI, so every number can be traced. It lives in `analyse()` and `RU
 
 ## Data
 
-Stored in the artifact's database:
+The same shape in both backends. On Netlify the keys live in the Blobs store `kumba` (`house`, `expenses/<id>`, `goals/<id>`, plus `meta/rev`, which changes on every write so phones can poll cheaply). In the Claude artifact they're database paths:
 
 | Path | What |
 |---|---|

@@ -1,10 +1,17 @@
-# Kumba is a single static page in app/. No build step.
+# Kumba: one static page in app/, plus the API in netlify/functions.
+# Set HOUSE_PASSCODE in Netlify (Site configuration -> Environment variables).
 [build]
   publish = "app"
+  functions = "netlify/functions"
   command = ""
 
-# Any unknown path falls back to the app (views use #hash routes).
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
+    Cache-Control = "no-cache"
