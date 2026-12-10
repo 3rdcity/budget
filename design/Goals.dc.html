@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kumba goals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16141F}a:hover{color:#4B3FA8}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2EFFC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #16141F; padding: 28px 24px 64px; box-sizing: border-box">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #16141F">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #16141F; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC56E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><circle cx="12" cy="15" r="2.5"></circle></svg>
+</span>
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">kumba</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #16141F; border-radius: 999px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Home</a>
+<a href="Spending.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Spending</a>
+<a href="Goals.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; color: #16141F; font-size: 15px; font-weight: 700; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>Goals</a>
+<a href="Main.dc.html#bills" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Bills</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Notifications" style="width: 48px; height: 48px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16141F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #FFC56E; color: #16141F; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add expense</button>
+</div>
+</header>
+
+<section style="background: #16141F; color: #FFFFFF; border-radius: 36px; padding: 36px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Saving together</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: #D9D5E8">$2,050 put away across three goals. Every little top-up counts, even $5.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 20px">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<span style="font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #FFC56E">$2,050</span>
+<span style="font-size: 15px; color: #D9D5E8">saved so far</span>
+</div>
+<svg width="130" height="143" viewBox="0 0 200 220" aria-hidden="true">
+<rect x="52" y="14" width="96" height="28" rx="10" fill="#FFC56E"></rect>
+<rect x="60" y="38" width="80" height="16" rx="4" fill="#E9E4FF" stroke="#FFFFFF" stroke-width="4"></rect>
+<rect x="28" y="50" width="144" height="162" rx="50" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5"></rect>
+<path d="M48 84 Q42 112 48 140" stroke="#E9E4FF" stroke-width="9" stroke-linecap="round" fill="none"></path>
+<ellipse cx="78" cy="188" rx="22" ry="8" fill="#FFC56E" stroke="#16141F" stroke-width="3"></ellipse>
+<ellipse cx="122" cy="190" rx="22" ry="8" fill="#FFC56E" stroke="#16141F" stroke-width="3"></ellipse>
+<ellipse cx="100" cy="176" rx="22" ry="8" fill="#FFC56E" stroke="#16141F" stroke-width="3"></ellipse>
+<ellipse cx="100" cy="162" rx="22" ry="8" fill="#FFC56E" stroke="#16141F" stroke-width="3"></ellipse>
+<path d="M72 108 Q80 98 88 108" stroke="#16141F" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<path d="M112 108 Q120 98 128 108" stroke="#16141F" stroke-width="5" fill="none" stroke-linecap="round"></path>
+<ellipse cx="64" cy="126" rx="10" ry="6" fill="#F7A6D8"></ellipse>
+<ellipse cx="136" cy="126" rx="10" ry="6" fill="#F7A6D8"></ellipse>
+<path d="M84 124 Q100 146 116 124 Z" fill="#16141F"></path>
+<path d="M30 120 Q10 100 14 76" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M170 120 Q190 100 186 76" stroke="#FFFFFF" stroke-width="6" fill="none" stroke-linecap="round"></path>
+</svg>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+
+<div style="background: #F7B6EE; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.65); font-size: 13px; font-weight: 700">By April 2027</span>
+<span style="font-size: 14px; font-weight: 700">43%</span>
+</div>
+<div style="font-size: 24px; font-weight: 800; line-height: 1.2">Holiday to Nyanga</div>
+<svg width="140" height="140" viewBox="0 0 120 120" role="img" aria-label="43 percent saved" style="align-self: center">
+<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="14"></circle>
+<circle cx="60" cy="60" r="48" fill="none" stroke="#16141F" stroke-width="14" stroke-linecap="round" stroke-dasharray="130 302" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="66" text-anchor="middle" fill="#16141F" font-size="20" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">$640</text>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>of $1,500</span><span>$215 a month</span></div>
+<button type="button" style="min-height: 48px; border-radius: 999px; border: 0; background: #16141F; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Add money</button>
+</div>
+
+<div style="background: #A6E6C9; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.65); font-size: 13px; font-weight: 700">By Dec 2027</span>
+<span style="font-size: 14px; font-weight: 700">40%</span>
+</div>
+<div style="font-size: 24px; font-weight: 800; line-height: 1.2">Emergency fund</div>
+<svg width="140" height="140" viewBox="0 0 120 120" role="img" aria-label="40 percent saved" style="align-self: center">
+<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="14"></circle>
+<circle cx="60" cy="60" r="48" fill="none" stroke="#16141F" stroke-width="14" stroke-linecap="round" stroke-dasharray="121 302" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="66" text-anchor="middle" fill="#16141F" font-size="20" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">$1,200</text>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>of $3,000</span><span>$150 a month</span></div>
+<button type="button" style="min-height: 48px; border-radius: 999px; border: 0; background: #16141F; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Add money</button>
+</div>
+
+<div style="background: #AFCDFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.65); font-size: 13px; font-weight: 700">By March 2027</span>
+<span style="font-size: 14px; font-weight: 700">32%</span>
+</div>
+<div style="font-size: 24px; font-weight: 800; line-height: 1.2">New fridge</div>
+<svg width="140" height="140" viewBox="0 0 120 120" role="img" aria-label="32 percent saved" style="align-self: center">
+<circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="14"></circle>
+<circle cx="60" cy="60" r="48" fill="none" stroke="#16141F" stroke-width="14" stroke-linecap="round" stroke-dasharray="97 302" transform="rotate(-90 60 60)"></circle>
+<text x="60" y="66" text-anchor="middle" fill="#16141F" font-size="20" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">$210</text>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>of $650</span><span>$147 a month</span></div>
+<button type="button" style="min-height: 48px; border-radius: 999px; border: 0; background: #16141F; color: #FFFFFF; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Add money</button>
+</div>
+
+<button type="button" style="min-height: 320px; border-radius: 32px; border: 2px dashed #B3ACCF; background: transparent; font-family: inherit; color: #16141F; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: pointer">
+<span style="width: 64px; height: 64px; border-radius: 999px; background: #FFC56E; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16141F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+<span style="font-size: 20px; font-weight: 800">Start a new goal</span>
+<span style="font-size: 15px; color: #5C5870">School fees, a car, a party…</span>
+</button>
+
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

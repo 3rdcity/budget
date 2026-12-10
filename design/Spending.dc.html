@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kumba spending</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#16141F}a:hover{color:#4B3FA8}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2EFFC; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #16141F; padding: 28px 24px 64px; box-sizing: border-box">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #16141F">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: #16141F; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC56E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path><circle cx="12" cy="15" r="2.5"></circle></svg>
+</span>
+<span style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em">kumba</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; background: #16141F; border-radius: 999px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Home</a>
+<a href="Spending.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; color: #16141F; font-size: 15px; font-weight: 700; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Spending</a>
+<a href="Goals.dc.html" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg>Goals</a>
+<a href="Main.dc.html#bills" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; color: #D9D5E8; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Bills</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Notifications" style="width: 48px; height: 48px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16141F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10 20a2 2 0 004 0"></path></svg>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: #FFC56E; color: #16141F; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add expense</button>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">December spending</h1>
+<p style="margin: 0; font-size: 17px; color: #5C5870">12 expenses so far · $1,436 of $2,400</p>
+</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="Previous month" style="width: 48px; height: 48px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16141F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span style="min-width: 150px; text-align: center; font-size: 16px; font-weight: 700">December 2026</span>
+<button type="button" aria-label="Next month" style="width: 48px; height: 48px; border-radius: 999px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16141F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px" aria-label="Filter by category">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #16141F; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">All</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #FFC56E; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Groceries</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #AFCDFF; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Rent &amp; home</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #F7B6EE; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Utilities</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #A6E6C9; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Transport</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #D6CCFF; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">School &amp; kids</button>
+<button type="button" aria-pressed="false" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: #FFC2B3; color: #16141F; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Fun &amp; eating out</button>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 32px; padding: 12px 12px 4px; box-sizing: border-box; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px; font-size: 15px">
+<thead>
+<tr>
+<th scope="col" style="width: 13%; text-align: left; padding: 16px; font-size: 13px; font-weight: 700; color: #5C5870; border-bottom: 1.5px solid #EEEBF7">Date</th>
+<th scope="col" style="width: 31%; text-align: left; padding: 16px; font-size: 13px; font-weight: 700; color: #5C5870; border-bottom: 1.5px solid #EEEBF7">What</th>
+<th scope="col" style="width: 24%; text-align: left; padding: 16px; font-size: 13px; font-weight: 700; color: #5C5870; border-bottom: 1.5px solid #EEEBF7">Category</th>
+<th scope="col" style="width: 17%; text-align: left; padding: 16px; font-size: 13px; font-weight: 700; color: #5C5870; border-bottom: 1.5px solid #EEEBF7">Who</th>
+<th scope="col" style="width: 15%; text-align: right; padding: 16px; font-size: 13px; font-weight: 700; color: #5C5870; border-bottom: 1.5px solid #EEEBF7">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 10</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Weekly groceries</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC56E; font-size: 13px; font-weight: 700">Groceries</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F7B6EE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">R</span>Rudo</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$86</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 9</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Fuel</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #A6E6C9; font-size: 13px; font-weight: 700">Transport</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #AFCDFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">T</span>Tari</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$40</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 8</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Pizza night</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC2B3; font-size: 13px; font-weight: 700">Fun &amp; eating out</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #A6E6C9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">N</span>Nyasha</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$24</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 7</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Kombi fares</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #A6E6C9; font-size: 13px; font-weight: 700">Transport</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #A6E6C9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">N</span>Nyasha</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$18</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 6</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Butcher &amp; veg market</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC56E; font-size: 13px; font-weight: 700">Groceries</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F7B6EE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">R</span>Rudo</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$124</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 5</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">ZESA tokens</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #F7B6EE; font-size: 13px; font-weight: 700">Utilities</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #AFCDFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">T</span>Tari</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$50</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 5</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">School uniform</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #D6CCFF; font-size: 13px; font-weight: 700">School &amp; kids</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F7B6EE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">R</span>Rudo</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$30</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 4</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Fuel</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #A6E6C9; font-size: 13px; font-weight: 700">Transport</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #AFCDFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">T</span>Tari</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$84</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 3</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Monthly groceries</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #FFC56E; font-size: 13px; font-weight: 700">Groceries</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #F7B6EE; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">R</span>Rudo</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$310</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 2</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Airtime &amp; data</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #F7B6EE; font-size: 13px; font-weight: 700">Utilities</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #A6E6C9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">N</span>Nyasha</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$30</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 2</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">LPG gas refill</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #F7B6EE; font-size: 13px; font-weight: 700">Utilities</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #A6E6C9; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">N</span>Nyasha</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$40</td>
+</tr>
+<tr>
+<td style="padding: 14px 16px; color: #5C5870; border-bottom: 1px solid #EEEBF7">Dec 1</td>
+<th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 700; border-bottom: 1px solid #EEEBF7">Rent</th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="padding: 5px 12px; border-radius: 999px; background: #AFCDFF; font-size: 13px; font-weight: 700">Rent &amp; home</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #EEEBF7"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 999px; background: #AFCDFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">T</span>Tari</span></td>
+<td style="padding: 14px 16px; text-align: right; font-weight: 700; border-bottom: 1px solid #EEEBF7">$600</td>
+</tr>
+</tbody>
+<tfoot>
+<tr>
+<td style="padding: 18px 16px; border-top: 1.5px solid #16141F"><br></td>
+<th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 800; border-top: 1.5px solid #16141F">Total</th>
+<td style="padding: 18px 16px; border-top: 1.5px solid #16141F"><br></td>
+<td style="padding: 18px 16px; border-top: 1.5px solid #16141F"><br></td>
+<td style="padding: 18px 16px; text-align: right; font-size: 18px; font-weight: 800; border-top: 1.5px solid #16141F">$1,436</td>
+</tr>
+</tfoot>
+</table>
+</div>
+
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px">
+<div style="background: #FFFFFF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">Where it went</h2>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Rent &amp; home</span><b>$600</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 100%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Groceries</span><b>$520</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 87%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Transport</span><b>$142</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 24%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Utilities</span><b>$120</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 20%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>School &amp; kids</span><b>$30</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 5%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>Fun &amp; eating out</span><b>$24</b></div><div style="height: 10px; border-radius: 999px; background: #EEEBF7"><div style="width: 4%; height: 100%; border-radius: 999px; background: #16141F"></div></div></div>
+</div>
+
+<form style="background: #B9A5FF; border-radius: 32px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 800">Quick add</h2>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Amount
+<input type="text" inputmode="decimal" placeholder="$0.00" style="min-height: 52px; padding: 0 16px; border-radius: 16px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 22px; font-weight: 800; color: #16141F; box-sizing: border-box"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">What was it?
+<input type="text" placeholder="e.g. Bread and milk" style="min-height: 48px; padding: 0 16px; border-radius: 16px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #16141F; box-sizing: border-box"></label>
+<div style="display: flex; gap: 10px">
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Category
+<select style="min-height: 48px; padding: 0 12px; border-radius: 16px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #16141F"><option>Groceries</option><option>Rent &amp; home</option><option>Utilities</option><option>Transport</option><option>School &amp; kids</option><option>Fun &amp; eating out</option></select></label>
+<label style="flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">Who paid
+<select style="min-height: 48px; padding: 0 12px; border-radius: 16px; border: 0; background: #FFFFFF; font-family: inherit; font-size: 15px; color: #16141F"><option>Tari</option><option>Rudo</option><option>Nyasha</option></select></label>
+</div>
+<button type="button" style="min-height: 52px; border-radius: 999px; border: 0; background: #16141F; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Save expense</button>
+</form>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
