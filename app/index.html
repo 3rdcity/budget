@@ -134,6 +134,7 @@ p{margin:0}
 .banner{background:var(--card);border-radius:18px;padding:12px 16px;font-size:14px;border:2px dashed var(--line)}
 .empty{text-align:center;padding:26px 10px;color:var(--mut)}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));height:72px;border-radius:999px;background:#16141F;display:flex;align-items:center;justify-content:space-between;padding:0 8px;z-index:5;box-shadow:0 10px 30px rgba(22,20,31,.28);border:1px solid var(--navb)}
+nav[hidden]{display:none}
 nav a,nav button{width:56px;height:56px;border-radius:999px;display:grid;place-items:center;border:0;background:none;cursor:pointer}
 nav svg{stroke:#D9D5E8}
 nav a[aria-current=page]{background:#FFFFFF}nav a[aria-current=page] svg{stroke:#16141F}
