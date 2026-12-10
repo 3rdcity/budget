@@ -13,8 +13,9 @@
    PICTURE the smiling jar on the lavender budget card; the pace chart on Save
    COLOUR AND TYPE Kumba tokens: lavender ground, pastel category fields, ink, sun for actions. Plus Jakarta Sans 800/600
    LAYOUT one phone column (max 480px), floating pill tab bar with a centre Add */
-:root{color-scheme:light dark;--bg:light-dark(#F2EFFC,#14121C);--card:light-dark(#FFFFFF,#221F2D);--ink:light-dark(#16141F,#F2EFFC);--mut:light-dark(#5C5870,#ADA8C2);--line:light-dark(#EEEBF7,#34304A);--navb:light-dark(transparent,#3A3550);--sel:light-dark(#16141F,#F2EFFC);--selt:light-dark(#FFFFFF,#16141F);--win:light-dark(#FFFFFF,#221F2D);--field:light-dark(#FFFFFF,#14121C);--fieldb:light-dark(#BDB6D6,#4E4866)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#F2EFFC;--card:#FFFFFF;--ink:#16141F;--mut:#5C5870;--line:#EEEBF7;--navb:transparent;--sel:#16141F;--selt:#FFFFFF;--win:#FFFFFF;--field:#FFFFFF;--fieldb:#BDB6D6;--up:#B6431E;--dn:#1E7A52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14121C;--card:#221F2D;--ink:#F2EFFC;--mut:#ADA8C2;--line:#34304A;--navb:#3A3550;--sel:#F2EFFC;--selt:#16141F;--win:#221F2D;--field:#14121C;--fieldb:#4E4866;--up:#FFA889;--dn:#8BE0B8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14121C;--card:#221F2D;--ink:#F2EFFC;--mut:#ADA8C2;--line:#34304A;--navb:#3A3550;--sel:#F2EFFC;--selt:#16141F;--win:#221F2D;--field:#14121C;--fieldb:#4E4866;--up:#FFA889;--dn:#8BE0B8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
@@ -130,7 +131,7 @@ p{margin:0}
 .cmp .h:first-child{text-align:left}
 .cmp .n{display:flex;align-items:center;gap:8px;font-weight:700}
 .cmp .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.up{color:light-dark(#B6431E,#FFA889);font-weight:800}.dn{color:light-dark(#1E7A52,#8BE0B8);font-weight:800}
+.up{color:var(--up);font-weight:800}.dn{color:var(--dn);font-weight:800}
 .banner{background:var(--card);border-radius:18px;padding:12px 16px;font-size:14px;border:2px dashed var(--line)}
 .empty{text-align:center;padding:26px 10px;color:var(--mut)}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));height:72px;border-radius:999px;background:#16141F;display:flex;align-items:center;justify-content:space-between;padding:0 8px;z-index:5;box-shadow:0 10px 30px rgba(22,20,31,.28);border:1px solid var(--navb)}
@@ -139,7 +140,7 @@ nav a,nav button{width:56px;height:56px;border-radius:999px;display:grid;place-i
 nav svg{stroke:#D9D5E8}
 nav a[aria-current=page]{background:#FFFFFF}nav a[aria-current=page] svg{stroke:#16141F}
 nav .add{background:#FFC56E}nav .add svg{stroke:#16141F}
-dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:92dvh;border-radius:30px 30px 0 0;background:var(--win);color:var(--ink)}
+dialog{border:0;padding:0;position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:30px 30px 0 0;background:var(--win);color:var(--ink)}
 dialog .ib,dialog .card{background:var(--bg)}
 dialog .chip{border-color:var(--fieldb);background:var(--field)}
 #login,#setup{background:var(--win)}
